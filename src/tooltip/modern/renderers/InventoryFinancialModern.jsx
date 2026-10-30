@@ -50,7 +50,7 @@ function AllocationOutputs({ outputs = [] }) {
 
 export function AnimalAllocation({ contract }) {
   const allocationPercent = Number(contract.selectedAllocationShare || 0) * 100;
-  const animalImage = { Chicken: imgchkn, Cow: imgcow, Sheep: imgsheep }[contract.animalName] || imgna;
+  const animalImage = { Chicken: imgchkn, Cow: imgcow, Sheep: imgsheep, Pig: imgpig }[contract.animalName] || imgna;
   return <div className="animal-cost-allocation">
     <div className="animal-cost-allocation__head">
       <span>Allocation · {contract.allocationLabel}</span>

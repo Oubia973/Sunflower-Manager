@@ -3,6 +3,7 @@ import useFarmApplyContext, { FARM_APPLY_CHANGED_MESSAGE } from "./components/tr
 import { buildSkillBudgetRequestState } from "./components/trynft/skillBudgetRequest.js";
 import { getSkillLevelColor } from "./components/trynft/skillLevelColor.js";
 import { getOrderedSkillEntries } from "./components/trynft/skillDisplayOrder.js";
+import { getOrderedWearableEntries } from "./components/trynft/wearableDisplayOrder.js";
 import { withTrysetTables } from "./components/trynft/trysetTables.js";
 import React, { useEffect, useRef, useState } from 'react';
 import './components/trynft/panel-resize.css';
@@ -113,6 +114,7 @@ const TRYSET_SEASON_OPTIONS = [
   { value: "winter", label: React.cloneElement(imgwinter, { style: { width: "18px", height: "18px" } }) },
 ];
 const TRY_REFRESH_BOOST_TABLES = ["nft", "nftw", "buildng", "skill", "skilllgc", "bud", "shrine"];
+const HIDDEN_TRY_RESOURCES = new Set(["Mud", "Green Beetle", "Blue Beetle", "Pink Beetle", "Amber Beetle", "Pig Bristles"]);
 const TRY_REFRESH_ITEM_TABLES = ["it", "compost"];
 const COMPOST_EXCLUSIVE_GROUPS = {
   crop: new Set(["Sprout Mix", "Rapid Root", "Sproutroot Surprise"]),
@@ -904,7 +906,7 @@ function ModalTNFT({ onClose }) {
   const getTabEntries = (xboostables, tabKey) => {
     if (!xboostables) { return []; }
     if (tabKey === "collectibles") { return Object.entries(xboostables.nft || {}); }
-    if (tabKey === "wearables") { return Object.entries(xboostables.nftw || {}); }
+    if (tabKey === "wearables") { return getOrderedWearableEntries(xboostables.nftw); }
     if (tabKey === "craft") { return Object.entries(xboostables.buildng || {}); }
     if (tabKey === "buds") { return Object.entries(xboostables.bud || {}); }
     if (tabKey === "skills") {
@@ -1160,7 +1162,7 @@ function ModalTNFT({ onClose }) {
   };
   function buildContent(xit) {
     if (xit) {
-      const itEntries = Object.entries(xit);
+      const itEntries = Object.entries(xit).filter(([name]) => !HIDDEN_TRY_RESOURCES.has(name));
       const inventoryItems = itEntries.map(([item], index) => {
         const cobj = xit[item];
         const ico = cobj ? cobj.img : '';
@@ -1319,7 +1321,7 @@ function ModalTNFT({ onClose }) {
     let totalCostactiv = 0;
     let totalCostactivM = 0;
     const nftEntries = nft && Object.entries(nft);
-    const nftwEntries = nftw && Object.entries(nftw);
+    const nftwEntries = nftw && getOrderedWearableEntries(nftw);
     const buildEntries = buildng && Object.entries(buildng);
     const skillEntries = skill && getOrderedSkillEntries(skill);
     const skilllgcEntries = skilllgc && Object.entries(skilllgc);

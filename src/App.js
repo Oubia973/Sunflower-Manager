@@ -267,6 +267,7 @@ function App() {
     if (!base || typeof base !== "object") return null;
     return {
       ...base,
+      caves: Array.isArray(base?.caves) ? base.caves : ["core", "caves"],
       lavapits: Array.isArray(base?.lavapits) ? base.lavapits : ["core", "lavapits"],
       rngprediction: Array.isArray(base?.rngprediction) ? base.rngprediction : ["core", "rngprediction"],
     };
@@ -1243,6 +1244,7 @@ function App() {
     { value: "fish", label: "Fish", iconSrc: imgfish },
     { value: "flower", label: "Flower", iconSrc: imgredPansy },
     { value: "bounty", label: "Dig", iconSrc: imgsandShovel },
+    { value: "caves", label: "Caves", iconSrc: "./icon/chapter16/green_beetle.webp" },
     { value: "animal", label: "Animals", iconSrc: imgchkn },
     { value: "pet", label: "Pets", iconSrc: imgpet },
     { value: "craft", label: "Craft", iconSrc: imgbeeBox },

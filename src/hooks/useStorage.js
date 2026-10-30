@@ -74,6 +74,7 @@ export function useStorage(dataSet, dataSetFarm, dataSetFarmRef, setdataSetFarm,
     if (!dataSet.options?.animalLvl?.Chicken) { dataSet.options.animalLvl.Chicken = 7 }
     if (!dataSet.options?.animalLvl?.Cow) { dataSet.options.animalLvl.Cow = 7 }
     if (!dataSet.options?.animalLvl?.Sheep) { dataSet.options.animalLvl.Sheep = 7 }
+    if (!dataSet.options?.animalLvl?.Pig) { dataSet.options.animalLvl.Pig = 5 }
     if (!dataSet.options?.auctionNotifSelection || typeof dataSet.options.auctionNotifSelection !== "object") { dataSet.options.auctionNotifSelection = {} }
     if (!dataSet.options?.usePriceFood) { dataSet.options.usePriceFood = 1 }
     if (!dataSet.options?.oilFood) { dataSet.options.oilFood = 0 }

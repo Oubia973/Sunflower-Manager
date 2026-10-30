@@ -29,6 +29,25 @@ beforeEach(() => {
 });
 afterEach(async () => { await act(async () => root.unmount()); container.remove(); });
 
+test("full TryNFT retains wearable rows in catalog order after Apply reorders response keys", async () => {
+  const names = ["Duende Shoes", "Golden Spatula", "Cattlegrim", "Duende Hat", "Fish Trap", "Faction Armor"];
+  const nftw = Object.fromEntries(names.map((name, displayOrder) => [name, { displayOrder, tryit: 0, isactive: 0, boost: "", img: "/wearable.png" }]));
+  const state = { ...farm, itables: { it: {} }, boostables: { ...farm.boostables, nftw } };
+  await act(async () => root.render(<Harness state={state} full />));
+  await act(async () => container.querySelector('.trynft-boost-dlist button').click());
+  const wearables = [...document.querySelectorAll('.trynft-boost-dlist-menu [role="option"]')].find(option => option.textContent === 'Wearables');
+  await act(async () => wearables.click());
+  const displayed = () => [...container.querySelectorAll('.trynft-boost-table .tditemright')].map(cell => cell.textContent);
+  expect(displayed()).toEqual(names);
+  const changed = JSON.parse(JSON.stringify(draft.state));
+  changed.boostables.nft.A.tryit = 0;
+  await act(async () => draft.stage(draft.state, changed));
+  fetchJson.mockResolvedValue({ frmid: "123", boostables: { nftw: Object.fromEntries(Object.entries(nftw).reverse()) } });
+  await act(async () => container.querySelector('[aria-label="Apply Tryset"]').click());
+  expect(fetchJson).toHaveBeenCalledTimes(1);
+  expect(displayed()).toEqual(names);
+});
+
 test("pending edits survive zero-valued server refreshes and do not overwrite the saved configuration", async () => {
   await act(async () => root.render(<Harness />));
   const previous = draft.state;

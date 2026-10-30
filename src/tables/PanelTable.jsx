@@ -26,6 +26,7 @@ import AuctionsTable from "./Auctions";
 import LavaPitsTable from "./LavaPits";
 import RngPredictionTable from "./RngPrediction";
 import SupplyTable from "./Supply";
+import CavesPage from "../components/caves/CavesPage";
 
 export default function PanelTable() {
   const { ui: { selectedInv, interfaceMode } } = useAppCtx();
@@ -37,6 +38,7 @@ export default function PanelTable() {
   if (selectedInv === "chapter") return <ChapterTable />;
   if (selectedInv === "flower") return <FlowerTable />;
   if (selectedInv === "bounty") return <DigTable />;
+  if (selectedInv === "caves") return <CavesPage />;
   if (selectedInv === "animal") return interfaceMode === "compact" ? <AnimalsReadableTable /> : <AnimalsTable />;
   if (selectedInv === "pet") return <PetsTable />;
   if (selectedInv === "craft") return <CraftTable />;

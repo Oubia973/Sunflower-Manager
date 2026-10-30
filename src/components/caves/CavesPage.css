@@ -1,0 +1,34 @@
+.caves-page { max-width: 1100px; margin: 0 auto; padding: 8px; color: inherit; }
+.caves-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.caves-header h2 { margin: 0; font-size: 18px; }
+.caves-header p { margin: 2px 0 0; font-size: 12px; }
+.caves-layout { columns: 280px 3; column-gap: 8px; }
+.caves-card { break-inside: avoid; margin-bottom: 8px; padding: 10px; background: rgba(30,25,20,.6); border: 1px solid #594a36; border-radius: 6px; }
+.caves-card h3 { margin: 0 0 7px; color: #eac988; font-size: 14px; }
+.caves-card p { margin: 6px 0; font-size: 12px; }
+.caves-stocks { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.caves-stocks > span { display: flex; align-items: center; gap: 5px; padding: 3px 6px; background: rgba(40,34,26,.6); border-radius: 4px; font-size: 12px; }
+.caves-item { display: inline-flex; vertical-align: middle; align-items: center; }
+.caves-item img { width: 20px; height: 20px; object-fit: contain; image-rendering: pixelated; }
+.caves-counts { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.caves-counts > span { display: inline-flex; align-items: center; gap: 4px; }
+.caves-machine { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 0; border-bottom: 1px solid #594a36; font-size: 12px; }
+.caves-machine > strong { display: inline-flex; align-items: center; gap: 4px; }
+.caves-machine > small { flex-basis: 100%; }
+.caves-note { margin-top: 6px; font-size: 11px; line-height: 1.4; opacity: .75; }
+.caves-note summary { cursor: pointer; }
+.caves-selectors { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+.caves-option-prices { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-variant-numeric: tabular-nums; }
+.caves-option-prices > span { display: inline-flex; align-items: center; justify-content: flex-end; gap: 3px; min-width: 50px; }
+.caves-option-prices .caves-item img { width: 17px; height: 17px; }
+.caves-options .cd-labelCols { gap: 6px; }
+.caves-inputs { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0; padding: 0; list-style: none; }
+.caves-inputs li { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 12px; }
+.caves-inputs li > span:last-child { font-size: 11px; opacity: .8; }
+.caves-short { color: #ffb373; }
+.caves-table-wrap { overflow-x: auto; }
+.caves-page table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.caves-page th, .caves-page td { padding: 4px; border-bottom: 1px solid #594a36; text-align: right; }
+.caves-page th:first-child { text-align: left; font-weight: 400; }
+.caves-page thead th { color: #eac988; }
+@media (max-width: 640px) { .caves-layout { columns: 1; } .caves-page { padding: 6px; } }

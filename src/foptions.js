@@ -128,7 +128,7 @@ function ModalOptions({ onClose, dataSet, onOptionChange, API_URL, itemTable, to
         inputFarmTime: String(dataSet.inputFarmTime ?? 15),
         inputMaxBB: String(dataSet.inputMaxBB ?? 1),
         coinsRatio: String(dataSet.coinsRatio ?? 1000),
-        animalLvl: { ...(dataSet.animalLvl || {}) },
+        animalLvl: { Pig: 5, ...(dataSet.animalLvl || {}) },
     }));
     const toolBurnOptions = useMemo(
         () => buildToolBurnOptions(itemTable, toolTable),
@@ -420,7 +420,7 @@ function ModalOptions({ onClose, dataSet, onOptionChange, API_URL, itemTable, to
             inputFarmTime: String(dataSet.inputFarmTime ?? 15),
             inputMaxBB: String(dataSet.inputMaxBB ?? 1),
             coinsRatio: String(dataSet.coinsRatio ?? 1000),
-            animalLvl: { ...(dataSet.animalLvl || {}) },
+            animalLvl: { Pig: 5, ...(dataSet.animalLvl || {}) },
         });
         setTradeTax(dataSet.tradeTax ?? "");
         setGemsPack(Number(dataSet.gemsPack || 15500));
@@ -669,7 +669,7 @@ function ModalOptions({ onClose, dataSet, onOptionChange, API_URL, itemTable, to
                 <section className={`options-section ${activeSection === "animals" ? "active" : ""}`}>
                     <h3>Animal levels</h3>
                     <div className="options-animal-grid">
-                {dataSet.animalLvl && Object.entries(dataSet.animalLvl).map(([animal, lvl]) => (
+                {Object.entries({ ...(dataSet.animalLvl || {}), Pig: dataSet.animalLvl?.Pig ?? 5 }).map(([animal, lvl]) => (
                     <div key={animal}>
                         <input
                             type="number"
