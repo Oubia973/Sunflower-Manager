@@ -262,8 +262,8 @@ export default function QuickTryDrawer({
         if (delta.rejectedPaths.length) throw new Error("Incompatible partial Tryset response");
       }
       if (requestId !== requestIdRef.current) return;
-      const responseState = withTrysetTables(normalizeServerImagesDeep(delta.payload));
       const latestState = latestStateRef.current || state;
+      const responseState = withTrysetTables(normalizeServerImagesDeep(delta.payload), latestState);
       const merged = mergeFarmResponse(latestState, responseState, tryitConfig, snapshot);
       latestStateRef.current = merged;
       if (!trysetDraft.finish(snapshot)) return;

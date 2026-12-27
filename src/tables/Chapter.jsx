@@ -168,7 +168,8 @@ export default function ChapterTable() {
     return () => window.clearInterval(timer);
   }, [chapterTicketsCooldownActive]);
   const calendarDates = Array.isArray(chapterMeta?.calendarDates) ? chapterMeta.calendarDates : [];
-  const isDoubleDeliveryActive = chapterMeta?.seasonEvent === "doubledelivery";
+  const isDoubleDeliveryActive = chapterMeta?.doubleDelivery === undefined
+    ? chapterMeta?.seasonEvent === "doubledelivery" : chapterMeta.doubleDelivery === true;
   const vipChapterTickets = 290;
   const isTryMode = !!TryChecked;
   const chapterTicketBoost = CHAPTER_TICKET_BOOST_WEARABLES.reduce((sum, name) => {
@@ -321,6 +322,8 @@ export default function ChapterTable() {
     chapterTicketBoost: Number(orderstable?.chapterTicketBoost || 0),
     chapterTicketBoosttry: Number(orderstable?.chapterTicketBoosttry || 0),
     directChapterTicketBoost: chapterTicketBoost,
+    doubleDelivery: chapterMeta?.doubleDelivery,
+    weatherOverlays: chapterMeta?.weatherOverlays,
   });
 
   useEffect(() => {
@@ -344,6 +347,8 @@ export default function ChapterTable() {
               frmData: {
                 calendarDates,
                 seasonEvent: chapterMeta?.seasonEvent || "",
+                doubleDelivery: chapterMeta?.doubleDelivery,
+                weatherOverlays: chapterMeta?.weatherOverlays,
                 dailychest: { chest: chapterRequest.options.dailyChestDate || "" },
               },
             },
@@ -364,6 +369,8 @@ export default function ChapterTable() {
                 frmData: {
                   calendarDates,
                   seasonEvent: chapterMeta?.seasonEvent || "",
+                  doubleDelivery: chapterMeta?.doubleDelivery,
+                  weatherOverlays: chapterMeta?.weatherOverlays,
                   dailychest: { chest: chapterRequest.options.dailyChestDate || "" },
                 },
               },

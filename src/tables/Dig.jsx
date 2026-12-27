@@ -18,6 +18,7 @@ export default function DigTable() {
     if (bountyKeys.length < 1) return null;
 
     const mode = TryChecked ? "try" : "active";
+    const potOfLuck = bountyPageData?.meta?.potOfLuckFormula?.[mode];
     const coinsRatio = Number(bountyPageData?.meta?.coinsRatio || dataSet?.options?.coinsRatio || 1000);
     const decimals = selectedDigCur === "coins" ? 0 : 3;
     const imgCoins = <img src={imgcoins} alt="" className="itico" title="Coins" />;
@@ -108,6 +109,9 @@ export default function DigTable() {
     </thead>;
 
     return <table className="table">
+        {potOfLuck?.probability > 0 ? <caption>
+            Pot of Luck {potOfLuck.expectedExtra == null ? "— no pattern data" : `— +${potOfLuck.expectedExtra.toFixed(2)} expected treasures from listed patterns`}
+        </caption> : null}
         {tableHeader}
         <tbody>{tableContent}</tbody>
     </table>;

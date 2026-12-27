@@ -190,6 +190,12 @@ const categoryGroups = {
   "animals": ["animal"],
   "pets": ["pet"],
 };
+const caveBeetleColors = new Map([
+  [3084, "#4ade80"], // Green Beetle
+  [3085, "#60a5fa"], // Blue Beetle
+  [3086, "#f472b6"], // Pink Beetle
+  [3087, "#fbbf24"], // Amber Beetle
+]);
 
 function parseGraphDate(value) {
   if (value instanceof Date) {
@@ -407,6 +413,7 @@ function Graph({ data, quantityData = [], vals, dataSetFarm, graphMeta = {}, sel
       const rowImg = String(entry?.img || "").trim();
       const rowColor = String(entry?.color || "").trim();
       const rowPriceUnitBase = String(entry?.priceUnitBase || "").toLowerCase().trim();
+      const caveBeetleColor = caveBeetleColors.get(Number(entry.id));
       const infoBase = idName[entry.id] || {
         name: `#${entry.id}`,
         color: "#6b7280",
@@ -420,15 +427,17 @@ function Graph({ data, quantityData = [], vals, dataSetFarm, graphMeta = {}, sel
         ...infoBase,
         name: rowName || infoBase.name,
         img: rowImg || infoBase.img,
-        color: rowColor || infoBase.color,
+        color: caveBeetleColor || rowColor || infoBase.color,
       };
 
       if (selectedCategory === 'boost') {
         const isBoostByTable = rowBoostTable === "nft" || rowBoostTable === "nftw";
         const isBoostByName = boostKeys.nftByName.has(info.name) || boostKeys.nftwByName.has(info.name);
         if (!isBoostByTable && !isBoostByName) return;
-      } else if (selectedCategory !== 'all' && !categoryGroups[selectedCategory]?.includes(info.cat)) {
-        return;
+      } else if (selectedCategory !== 'all') {
+        const matchesCategory = categoryGroups[selectedCategory]?.includes(info.cat);
+        const isCaveBeetleInAnimals = selectedCategory === 'animals' && caveBeetleColors.has(Number(entry.id));
+        if (!matchesCategory && !isCaveBeetleInAnimals) return;
       }
 
       const groupKey = selectedCategory === 'boost' ? `${rowBoostTable || "boost"}:${entry.id}` : String(entry.id);
@@ -524,7 +533,7 @@ function Graph({ data, quantityData = [], vals, dataSetFarm, graphMeta = {}, sel
 
     const meta = graphMeta?.[selectedId] || graphMeta?.[String(selectedId)] || idName[selectedId] || {};
     const label = String(meta?.name || `#${selectedId}`).trim();
-    const itemColor = String(meta?.color || "#6b7280").trim();
+    const itemColor = caveBeetleColors.get(selectedId) || String(meta?.color || "#6b7280").trim();
     const quantityFill = withAlpha(itemColor, 0.18, "rgba(95, 219, 255, 0.18)");
     const quantityBorder = withAlpha(itemColor, 0.38, "rgba(95, 219, 255, 0.38)");
     const rows = [...sourceData]

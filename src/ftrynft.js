@@ -774,7 +774,7 @@ function ModalTNFT({ onClose }) {
           delta = prepareFarmTableResponse(cur, payload, {}, tryitConfig);
           if (delta.rejectedPaths.length) throw new Error("Incompatible partial Tryset response");
         }
-        const responseData = withTrysetTables(delta.payload);
+        const responseData = withTrysetTables(delta.payload, cur);
         const latestRefreshSig = buildTryRefreshSignature(
           dataSetLocalRef.current,
           selectedTrySeasonRef.current
@@ -1094,6 +1094,19 @@ function ModalTNFT({ onClose }) {
     );
     const newDataSetLocal = { ...dataSetLocal, itables: { ...itables, it: newIt } };
     commitTryState(newDataSetLocal);
+  };
+  const resetTrySkills = () => {
+    const boostables = dataSetLocal?.boostables || {};
+    commitTryState({
+      ...dataSetLocal,
+      boostables: {
+        ...boostables,
+        skill: Object.fromEntries(Object.entries(boostables.skill || {}).map(([name, value]) =>
+          [name, { ...value, leveltry: Number(value?.level || 0), tryit: Number(value?.level || 0) }])),
+        skilllgc: Object.fromEntries(Object.entries(boostables.skilllgc || {}).map(([name, value]) =>
+          [name, { ...value, tryit: Number(value?.isactive || 0) }])),
+      },
+    });
   };
   const handleSkillLevelChange = (item, rawLevel) => {
     const skillTable = dataSetLocal?.boostables?.skill || {};
@@ -1802,7 +1815,11 @@ function ModalTNFT({ onClose }) {
             {showOpenSeaCol ? (<td className="tdcenter">{frmtNb(totalCostactivDisplay, 2)}</td>) : ("")}
             {showMarketCol ? (<td className="tdcenter">{frmtNb(totalCostactivMDisplay, 2)}</td>) : ("")}
             {(showTotal || showCraft || showShrine) ? (<td></td>) : ("")}
-            <td></td>
+            <td>{showSkill && (
+              <button type="button" className="button" onClick={resetTrySkills} disabled={trysetDraft.applying} aria-label="Reset Tryset skills" title="Reset Tryset skills to Active">
+                <img src={imgrefresh} alt="" className="resico" />
+              </button>
+            )}</td>
           </tr>
         </thead>
         <tbody>

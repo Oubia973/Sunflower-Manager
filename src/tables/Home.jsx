@@ -6,6 +6,7 @@ import { frmtNb, ColorValue } from "../fct.js";
 import { fetchJson } from "../services/apiClient.js";
 import "../components/home/home-modern.css";
 import FloatingIslandCard from "../components/home/FloatingIslandCard.jsx";
+import HomeWeather from "../components/home/HomeWeather.jsx";
 import {
     imgna,
     imgadmin,
@@ -325,7 +326,8 @@ export default function HomeTable({ modern = false }) {
                     <span>Daily dig: {dailyDig}</span>
                     {dailyDigStreak ? <><br />{dailyDigStreak}</> : null}
                 </p>
-                <p className={modern ? "home-protections" : undefined}>
+                {homeData.weather ? <HomeWeather key={dataSetFarm?.frmid ?? dataSet?.farmId}
+                    weather={homeData.weather} now={cooldownNow} /> : <p className={modern ? "home-protections" : undefined}>
                     <span>Protections</span>
                     <br />
                     <span>
@@ -334,7 +336,7 @@ export default function HomeTable({ modern = false }) {
                         <img src={imgsummerPath} alt={""} className="seasonico" title="Summer" />{homeData?.protections?.summer ? imgDoneSmall : imgCancelSmall}
                         <img src={imgautumnPath} alt={""} className="seasonico" title="Autumn" />{homeData?.protections?.autumn ? imgDoneSmall : imgCancelSmall}
                     </span>
-                </p>
+                </p>}
                 <p className={statusClass(homeData?.fish?.done)} style={{ fontSize: modern ? "inherit" : "12px" }}>{imgFishSmall} {homeData?.fish?.casts || 0}/{homeData?.fish?.max || 0} {fishCastsStatus}</p>
                 <p className={statusClass(homeData?.pets?.done)} style={{ fontSize: modern ? "inherit" : "12px" }}>{imgPetSmall} {homeData?.pets?.fed || 0}/{homeData?.pets?.total || 0}{imgDishSmall} {petRequestsStatus}</p>
                 {powerSkillCards.length > 0 && (

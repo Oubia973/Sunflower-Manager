@@ -94,6 +94,7 @@ export const uiDefaults = {
   invCategories: ["crop", "resources", "animals", "fruit", "buildings"],
   petView: "pets",
   fishView: "fish",
+  cavesView: "bins",
   inputValue: "",
   inputKeep: 3,
   inputFromLvl: 1,

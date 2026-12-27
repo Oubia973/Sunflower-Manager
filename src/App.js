@@ -1554,6 +1554,11 @@ function App() {
                   helpId="page-selector"
                   className={selectedInv === "market" ? "header-market-select" : "header-page-select"}
                   width={130} height={25} maxListHeight={null} />
+                {selectedInv === "caves" && (
+                  <DList name="cavesView" ariaLabel="Caves view"
+                    options={[{ value: "bins", label: "Myco Bins" }, { value: "merchant", label: "Merchant" }]}
+                    value={ui.cavesView || "bins"} onChange={handleUIChange} height={25} />
+                )}
                 {selectedInv === "toplists" && <ListsModeSwitch mode={ui.listsMode || "classic"} onChange={(mode) => setUIField("listsMode", mode)} />}
                 {(sectionsLoading || headerRequestLoading) ? (
                   <img src={imgsyncing} alt="Loading sections" className="itico header-loading-indicator" style={{ width: 14, height: 14, opacity: 0.9 }} />

@@ -29,6 +29,23 @@ beforeEach(() => {
 });
 afterEach(async () => { await act(async () => root.unmount()); container.remove(); });
 
+test("Skills reset restores only Try skills to Active and waits for Apply", async () => {
+  writeTryitSnapshot({ nft: { A: 0, B: 1 }, skill: { S: 3 } });
+  await act(async () => root.render(<Harness state={{ ...farm, itables: { it: {} } }} full />));
+  await act(async () => container.querySelector('.trynft-boost-dlist button').click());
+  const skills = [...document.querySelectorAll('.trynft-boost-dlist-menu [role="option"]')].find(option => option.textContent === 'Skills');
+  await act(async () => skills.click());
+  await act(async () => container.querySelector('[aria-label="Reset Tryset skills"]').click());
+  expect(draft.state.boostables.skill.S.leveltry).toBe(2);
+  expect(draft.state.boostables.skill.S.level).toBe(2);
+  expect(draft.state.boostables.nft.A.tryit).toBe(0);
+  expect(draft.state.boostables.nft.B.tryit).toBe(1);
+  expect(draft.state.itables.it).toEqual({});
+  expect(draft.dirty).toBe(true);
+  expect(readTryitSnapshot().skill.S).toBe(3);
+  expect(fetchJson).not.toHaveBeenCalledWith(expect.anything(), '/settry', expect.anything());
+});
+
 test("full TryNFT retains wearable rows in catalog order after Apply reorders response keys", async () => {
   const names = ["Duende Shoes", "Golden Spatula", "Cattlegrim", "Duende Hat", "Fish Trap", "Faction Armor"];
   const nftw = Object.fromEntries(names.map((name, displayOrder) => [name, { displayOrder, tryit: 0, isactive: 0, boost: "", img: "/wearable.png" }]));
@@ -46,6 +63,33 @@ test("full TryNFT retains wearable rows in catalog order after Apply reorders re
   await act(async () => container.querySelector('[aria-label="Apply Tryset"]').click());
   expect(fetchJson).toHaveBeenCalledTimes(1);
   expect(displayed()).toEqual(names);
+});
+
+test("full TryNFT keeps the Collectibles order when Apply replaces the table", async () => {
+  const row = { img: "/collectible.png", boost: "", isactive: 1, tryit: 1 };
+  const state = {
+    ...farm,
+    itables: { it: {} },
+    boostables: { ...farm.boostables, nft: { A: row, B: row, Removed: row } },
+    tryNftData: { boostables: { nft: { B: row } } },
+  };
+  const displayed = () => [...container.querySelectorAll('.trynft-boost-table .tditemright')].map(cell => cell.textContent);
+  await act(async () => root.render(<Harness state={state} full />));
+  expect(displayed()).toEqual(["A", "B", "Removed"]);
+  const changed = { ...draft.state, boostables: { ...draft.state.boostables, nft: { ...draft.state.boostables.nft, A: { ...row, tryit: 0 } } } };
+  await act(async () => draft.stage(draft.state, changed));
+  fetchJson.mockResolvedValue({
+    frmid: "123",
+    _replaceTables: ["boostables.nft"],
+    boostables: { nft: { New: row, B: row, A: { ...row, price: 42, tryit: 0 } } },
+    tryNftData: { boostables: { nft: { B: row } } },
+  });
+  await act(async () => container.querySelector('[aria-label="Apply Tryset"]').click());
+  const applied = publish.mock.calls[0][1];
+  expect(Object.keys(applied.boostables.nft)).toEqual(["A", "B", "New"]);
+  expect(applied.boostables.nft.A).toMatchObject({ price: 42, tryit: 0 });
+  await act(async () => root.render(<Harness state={applied} full />));
+  expect(displayed()).toEqual(["A", "B", "New"]);
 });
 
 test("pending edits survive zero-valued server refreshes and do not overwrite the saved configuration", async () => {

@@ -2,19 +2,51 @@
 .caves-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .caves-header h2 { margin: 0; font-size: 18px; }
 .caves-header p { margin: 2px 0 0; font-size: 12px; }
-.caves-layout { columns: 280px 3; column-gap: 8px; }
+.caves-layout { display: grid; gap: 8px; min-width: 0; }
 .caves-card { break-inside: avoid; margin-bottom: 8px; padding: 10px; background: rgba(30,25,20,.6); border: 1px solid #594a36; border-radius: 6px; }
-.caves-card h3 { margin: 0 0 7px; color: #eac988; font-size: 14px; }
+.caves-card h3, .caves-card > summary { margin: 0 0 7px; color: #eac988; font-size: 14px; }
+.caves-card > summary { cursor: pointer; margin-bottom: 0; }
+.caves-layout > .caves-card { margin-bottom: 0; min-width: 0; }
+.caves-card td small, .caves-card th small { display: block; margin-top: 2px; font-size: 11px; }
+.caves-goal { background: rgba(234, 201, 136, .1); }
+.caves-mix-button { color: inherit; border: 0; background: transparent; padding: 2px; cursor: pointer; font: inherit; }
+.caves-mix-button:hover { text-decoration: underline; }
 .caves-card p { margin: 6px 0; font-size: 12px; }
+.caves-merchant-schedule { display: grid; gap: 4px; margin-bottom: 8px; }
+.caves-merchant-schedule small { font-size: 11px; }
+.caves-merchant-progress {
+  appearance: none;
+  display: block;
+  width: min(100%, 240px);
+  height: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: #594a36;
+  color: #eac988;
+}
+.caves-merchant-progress[data-open="true"] { color: #b7dc8e; }
+.caves-merchant-progress::-webkit-progress-bar { background: #594a36; border-radius: 6px; }
+.caves-merchant-progress::-webkit-progress-value { background: currentColor; border-radius: 6px; }
+.caves-merchant-progress::-moz-progress-bar { background: currentColor; border-radius: 6px; }
 .caves-stocks { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.caves-layout > .caves-stocks { margin-bottom: 0; }
 .caves-stocks > span { display: flex; align-items: center; gap: 5px; padding: 3px 6px; background: rgba(40,34,26,.6); border-radius: 4px; font-size: 12px; }
-.caves-item { display: inline-flex; vertical-align: middle; align-items: center; }
+.caves-item { display: inline-flex; vertical-align: middle; align-items: center; gap: 3px; }
 .caves-item img { width: 20px; height: 20px; object-fit: contain; image-rendering: pixelated; }
 .caves-counts { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .caves-counts > span { display: inline-flex; align-items: center; gap: 4px; }
 .caves-machine { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 0; border-bottom: 1px solid #594a36; font-size: 12px; }
 .caves-machine > strong { display: inline-flex; align-items: center; gap: 4px; }
 .caves-machine > small { flex-basis: 100%; }
+.caves-bin-forecast { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 8px; flex-basis: 100%; min-width: 0; margin: 0; }
+.caves-bin-forecast dt { align-self: start; line-height: 18px; color: #eac988; }
+.caves-bin-forecast dd { display: flex; flex-wrap: wrap; align-items: center; gap: 1px 8px; margin: 0; min-height: 18px; }
+.caves-bin-route, .caves-bin-value { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.caves-bin-route { gap: 4px; padding: 0 4px; border-radius: 3px; background: rgba(234, 201, 136, .09); }
+.caves-bin-route strong { padding-left: 3px; }
+.caves-bin-forecast .caves-item img { width: 15px; height: 15px; }
+.caves-bin-details { margin: 0; }
+.caves-bin-details[open] { flex-basis: 100%; }
 .caves-note { margin-top: 6px; font-size: 11px; line-height: 1.4; opacity: .75; }
 .caves-note summary { cursor: pointer; }
 .caves-selectors { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
@@ -31,4 +63,4 @@
 .caves-page th, .caves-page td { padding: 4px; border-bottom: 1px solid #594a36; text-align: right; }
 .caves-page th:first-child { text-align: left; font-weight: 400; }
 .caves-page thead th { color: #eac988; }
-@media (max-width: 640px) { .caves-layout { columns: 1; } .caves-page { padding: 6px; } }
+@media (max-width: 640px) { .caves-page { padding: 6px; } }
